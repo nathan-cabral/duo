@@ -3,333 +3,106 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f2e9">
-    <meta name="description" content="Duo — ideias ficam melhores quando compartilhadas.">
-    <title>Duo — lado a lado</title>
+    <meta name="theme-color" content="#E9D9C6">
+    <meta name="description" content="Duo — um espaço de cuidado para Maria e seu parceiro.">
+    <title>Duo — bom dia, Maria</title>
     <style>
-      :root {
-        color-scheme: light;
-        --ink: #202b25;
-        --muted: #657069;
-        --paper: #f5f2e9;
-        --green: #355847;
-        --lime: #d3e783;
-        --coral: #ed8d72;
+      :root { color-scheme: light; --marsala:#713747; --rose:#E8C5C4; --beige:#E9D9C6; --terracotta:#B97870; --sage:#A8A58A; --wine:#4B3039; --sand:#f3e8dc; --line:rgb(75 48 57 / 12%); --shadow:0 18px 45px rgb(75 48 57 / 9%); }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { min-width:320px; min-height:100vh; margin:0; background:radial-gradient(circle at 88% 6%,rgb(232 197 196 / 34%),transparent 24rem),var(--beige); color:var(--wine); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+      button,textarea { font:inherit; } button { cursor:pointer; } a { color:inherit; text-decoration:none; }
+      .app-shell { width:min(100% - 32px,1160px); margin-inline:auto; padding-bottom:34px; }
+      .topbar { display:flex; min-height:82px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+      .brand { display:inline-flex; align-items:center; gap:10px; font-size:1.12rem; font-weight:800; letter-spacing:-.07em; }
+      .brand-mark { display:grid; width:34px; height:34px; place-items:center; overflow:hidden; border-radius:12px 4px 12px 4px; background:var(--marsala); box-shadow:0 7px 16px rgb(113 55 71 / 18%); }
+      .brand-mark svg { width:27px; height:27px; } .brand em { color:var(--terracotta); font-style:normal; }
+      .topbar-actions { display:flex; align-items:center; gap:12px; }
+      .mini-status { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border:1px solid rgb(168 165 138 / 36%); border-radius:999px; color:var(--marsala); font-size:.68rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+      .mini-status::before { width:6px; height:6px; border-radius:50%; background:var(--sage); content:""; }
+      .avatar-button { display:grid; width:38px; height:38px; place-items:center; border:0; border-radius:50%; background:var(--rose); color:var(--marsala); font-size:.78rem; font-weight:800; }
+      main { padding-top:38px; }
+      .welcome-layout { display:grid; gap:24px; }
+      .eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 15px; color:var(--terracotta); font-size:.68rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+      .eyebrow::before { width:8px; height:8px; border-radius:50% 50% 50% 0; background:var(--terracotta); content:""; transform:rotate(-45deg); }
+      h1 { max-width:610px; margin:0; color:var(--wine); font-size:clamp(2.55rem,6.6vw,5.2rem); font-weight:650; letter-spacing:-.075em; line-height:.98; }
+      h1 span { color:var(--marsala); font-family:Georgia,"Times New Roman",serif; font-weight:400; font-style:italic; letter-spacing:-.08em; }
+      .welcome-copy { max-width:490px; margin:19px 0 0; color:rgb(75 48 57 / 67%); font-size:1rem; line-height:1.6; }
+      .profile-card { position:relative; min-height:248px; overflow:hidden; padding:22px; border:1px solid rgb(113 55 71 / 12%); border-radius:30px 14px 30px 14px; background:linear-gradient(135deg,rgb(232 197 196 / 88%),rgb(233 217 198 / 92%)); box-shadow:var(--shadow); }
+      .profile-card::before,.profile-card::after { position:absolute; border-radius:50%; content:""; }
+      .profile-card::before { top:-92px; right:-55px; width:240px; height:240px; border:1px solid rgb(113 55 71 / 14%); }
+      .profile-card::after { right:-82px; bottom:-124px; width:260px; height:260px; background:rgb(185 120 112 / 22%); }
+      .profile-caption { position:relative; z-index:1; display:flex; align-items:start; justify-content:space-between; }
+      .profile-caption p { margin:0; color:rgb(75 48 57 / 58%); font-size:.75rem; } .profile-caption strong { display:block; margin-top:4px; font-size:1.08rem; letter-spacing:-.04em; }
+      .profile-dot { display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--sage); color:var(--wine); font-size:.76rem; }
+      .portrait { position:absolute; right:25%; bottom:-26px; width:133px; height:171px; }
+      .portrait .hair { position:absolute; top:7px; left:20px; width:95px; height:121px; border-radius:51% 49% 44% 48%; background:var(--marsala); transform:rotate(7deg); }
+      .portrait .face { position:absolute; top:17px; left:37px; width:70px; height:86px; border-radius:45% 45% 48% 48%; background:#d99c8f; transform:rotate(5deg); }
+      .portrait .neck { position:absolute; top:91px; left:63px; width:28px; height:37px; background:#cf8e83; }
+      .portrait .body { position:absolute; bottom:0; left:13px; width:119px; height:69px; border-radius:62px 62px 0 0; background:var(--terracotta); transform:rotate(-2deg); }
+      .portrait .earring { position:absolute; z-index:2; top:76px; left:101px; width:9px; height:14px; border:2px solid var(--sage); border-radius:50%; }
+      .portrait .eye { position:absolute; z-index:2; top:60px; left:81px; width:5px; height:3px; border-bottom:1.5px solid var(--wine); border-radius:50%; transform:rotate(4deg); }
+      .portrait .eye.left { left:57px; } .portrait .smile { position:absolute; z-index:2; top:78px; left:67px; width:17px; height:8px; border-bottom:1.5px solid var(--marsala); border-radius:50%; }
+      .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin:39px 0 15px; }
+      .section-heading h2 { margin:0; font-size:1.4rem; letter-spacing:-.055em; } .section-heading p { margin:0; color:rgb(75 48 57 / 53%); font-size:.74rem; }
+      .content-grid { display:grid; gap:15px; }
+      .soft-card { border:1px solid rgb(75 48 57 / 9%); border-radius:25px 11px 25px 11px; background:rgb(243 232 220 / 77%); box-shadow:0 8px 28px rgb(75 48 57 / 5%); }
+      .mood-card { padding:20px; } .card-kicker { margin:0 0 7px; color:var(--terracotta); font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+      .mood-card h3,.message-card h3 { margin:0; font-size:1.07rem; letter-spacing:-.04em; } .mood-card .prompt { margin:5px 0 17px; color:rgb(75 48 57 / 56%); font-size:.85rem; }
+      .moods { display:flex; justify-content:space-between; gap:6px; }
+      .mood { display:grid; min-width:47px; flex:1; gap:6px; padding:9px 5px 8px; border:1px solid transparent; border-radius:15px 6px 15px 6px; background:rgb(232 197 196 / 28%); color:var(--wine); transition:transform 160ms ease,background-color 160ms ease,border-color 160ms ease; }
+      .mood:hover,.mood.is-selected { border-color:rgb(113 55 71 / 25%); background:var(--rose); transform:translateY(-2px); } .mood-emoji { font-size:1.3rem; line-height:1; } .mood-label { font-size:.62rem; font-weight:700; }
+      .message-card { padding:20px; background:var(--marsala); color:var(--sand); } .message-card .card-kicker { color:var(--rose); } .message-card h3 { color:var(--sand); } .message-card .message-hint { margin:5px 0 15px; color:rgb(243 232 220 / 66%); font-size:.84rem; }
+      .message-form { display:flex; gap:9px; align-items:end; }
+      textarea { width:100%; min-height:79px; resize:vertical; padding:12px 13px; border:1px solid rgb(232 197 196 / 26%); border-radius:15px 7px 15px 7px; outline:none; background:rgb(75 48 57 / 38%); color:var(--sand); font-size:.86rem; line-height:1.45; }
+      textarea::placeholder { color:rgb(243 232 220 / 49%); } textarea:focus { border-color:var(--rose); box-shadow:0 0 0 3px rgb(232 197 196 / 15%); }
+      .send-button { display:grid; width:43px; height:43px; flex:0 0 43px; place-items:center; border:0; border-radius:50%; background:var(--rose); color:var(--marsala); font-size:1.1rem; transition:transform 160ms ease,background-color 160ms ease; }
+      .send-button:hover { background:#f0d4d2; transform:translateY(-2px) rotate(-5deg); }
+      .moment-card { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:19px 20px; background:rgb(168 165 138 / 28%); }
+      .moment-card p { margin:0; color:rgb(75 48 57 / 57%); font-size:.76rem; } .moment-card strong { display:block; margin-top:4px; font-size:.98rem; letter-spacing:-.03em; }
+      .moment-orbit { display:grid; width:51px; height:51px; flex:0 0 51px; place-items:center; border:1px solid rgb(113 55 71 / 26%); border-radius:50%; color:var(--marsala); font-size:1.15rem; }
+      .nav-dock { display:flex; width:min(100%,470px); margin:36px auto 0; padding:7px; justify-content:space-around; border:1px solid rgb(75 48 57 / 10%); border-radius:24px; background:rgb(243 232 220 / 90%); box-shadow:0 14px 35px rgb(75 48 57 / 8%); }
+      .nav-item { display:grid; min-width:65px; gap:3px; padding:7px 10px; border:0; border-radius:17px 7px 17px 7px; background:transparent; color:rgb(75 48 57 / 56%); font-size:.62rem; font-weight:750; letter-spacing:.01em; }
+      .nav-item span { font-size:1rem; line-height:1; } .nav-item.is-active { background:var(--rose); color:var(--marsala); }
+      .toast { position:fixed; right:18px; bottom:18px; z-index:3; max-width:min(320px,calc(100vw - 36px)); padding:12px 15px; border-radius:13px 5px 13px 5px; background:var(--wine); color:var(--sand); font-size:.8rem; box-shadow:var(--shadow); opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity 180ms ease,transform 180ms ease; }
+      .toast.is-visible { opacity:1; transform:translateY(0); } .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+      @media (min-width:760px) {
+        .app-shell { width:min(100% - 72px,1160px); padding-bottom:52px; } .topbar { min-height:96px; } main { padding-top:65px; }
+        .welcome-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.72fr); align-items:center; gap:56px; } .profile-card { min-height:330px; }
+        .portrait { right:21%; bottom:-20px; transform:scale(1.22); transform-origin:bottom center; } .section-heading { margin-top:58px; }
+        .content-grid { grid-template-columns:1.06fr 1fr .78fr; align-items:stretch; } .moment-card { display:block; } .moment-orbit { margin-top:22px; } .nav-dock { margin-top:52px; }
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a {
-        color: inherit;
-      }
-
-      .page {
-        width: min(100% - 40px, 1180px);
-        margin-inline: auto;
-      }
-
-      .topbar {
-        display: flex;
-        min-height: 76px;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid rgb(32 43 37 / 12%);
-      }
-
-      .wordmark {
-        font-size: 1.65rem;
-        font-weight: 800;
-        letter-spacing: -0.09em;
-        text-decoration: none;
-      }
-
-      .wordmark span {
-        color: var(--coral);
-      }
-
-      .top-note {
-        color: var(--muted);
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      main {
-        padding-block: 42px 58px;
-      }
-
-      .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        margin: 0 0 20px;
-        color: var(--green);
-        font-size: 0.7rem;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--coral);
-        content: "";
-      }
-
-      h1 {
-        max-width: 720px;
-        margin: 0;
-        font-size: clamp(3.55rem, 15vw, 7.5rem);
-        font-weight: 650;
-        letter-spacing: -0.085em;
-        line-height: 0.91;
-      }
-
-      h1 span {
-        color: var(--green);
-        font-family: Georgia, "Times New Roman", serif;
-        font-weight: 400;
-        font-style: italic;
-        letter-spacing: -0.09em;
-      }
-
-      .intro {
-        max-width: 390px;
-        margin: 24px 0 27px;
-        color: var(--muted);
-        font-size: 1rem;
-        line-height: 1.65;
-      }
-
-      .cta {
-        display: inline-flex;
-        min-height: 52px;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        padding: 0 21px;
-        border-radius: 999px;
-        background: var(--green);
-        color: #fff;
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-decoration: none;
-        transition: background-color 160ms ease, transform 160ms ease;
-      }
-
-      .cta:hover {
-        transform: translateY(-2px);
-        background: #294536;
-      }
-
-      .cta:focus-visible,
-      .wordmark:focus-visible {
-        outline: 3px solid var(--coral);
-        outline-offset: 4px;
-      }
-
-      .cta span {
-        font-size: 1.1rem;
-      }
-
-      .art {
-        position: relative;
-        display: grid;
-        min-height: 300px;
-        overflow: hidden;
-        margin-top: 44px;
-        place-items: center;
-        border-radius: 12px 88px 12px 88px;
-        background: var(--green);
-        isolation: isolate;
-      }
-
-      .art::before,
-      .art::after {
-        position: absolute;
-        z-index: -1;
-        width: 210px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        content: "";
-      }
-
-      .art::before {
-        transform: translate(-43px, 14px);
-        background: var(--lime);
-      }
-
-      .art::after {
-        transform: translate(43px, -14px);
-        background: var(--coral);
-        mix-blend-mode: screen;
-        opacity: 0.9;
-      }
-
-      .art-label {
-        position: absolute;
-        right: 20px;
-        bottom: 20px;
-        left: 20px;
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        color: #fff;
-      }
-
-      .art-label strong {
-        font-size: 1.35rem;
-        letter-spacing: -0.05em;
-      }
-
-      .art-label span {
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-      }
-
-      .about {
-        padding-block: 34px 0;
-        scroll-margin-top: 24px;
-      }
-
-      .about p {
-        max-width: 530px;
-        margin: 0;
-        font-size: 1.2rem;
-        font-weight: 550;
-        letter-spacing: -0.035em;
-        line-height: 1.45;
-      }
-
-      footer {
-        padding-block: 18px 24px;
-        border-top: 1px solid rgb(32 43 37 / 12%);
-        color: var(--muted);
-        font-size: 0.75rem;
-      }
-
-      @media (min-width: 760px) {
-        .page {
-          width: min(100% - 80px, 1180px);
-        }
-
-        .topbar {
-          min-height: 92px;
-        }
-
-        .top-note {
-          font-size: 0.72rem;
-        }
-
-        main {
-          display: grid;
-          grid-template-columns: 1fr 0.8fr;
-          align-items: center;
-          gap: 48px;
-          padding-block: 78px 86px;
-        }
-
-        .hero-copy {
-          position: relative;
-          z-index: 1;
-        }
-
-        .intro {
-          margin-top: 30px;
-        }
-
-        .art {
-          min-height: 480px;
-          margin-top: 0;
-          border-radius: 16px 140px 16px 140px;
-        }
-
-        .art::before,
-        .art::after {
-          width: min(22vw, 320px);
-        }
-
-        .art::before {
-          transform: translate(-68px, 22px);
-        }
-
-        .art::after {
-          transform: translate(68px, -22px);
-        }
-
-        .art-label {
-          right: 30px;
-          bottom: 30px;
-          left: 30px;
-        }
-
-        .about {
-          padding-block: 0 62px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        .cta {
-          transition: none;
-        }
-      }
+      @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
     </style>
   </head>
   <body>
-    <div class="page">
+    <div class="app-shell">
       <header class="topbar">
-        <a class="wordmark" href="#inicio" aria-label="Duo, início">duo<span>.</span></a>
-        <span class="top-note">Ideias para compartilhar</span>
+        <a class="brand" href="#inicio" aria-label="Duo, início"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 30.5c-4.8 4.8-10.3 4.2-13.1 1.4-2.9-2.9-2.2-8.2 2.6-13l4.4-4.4c4.8-4.8 10.1-5.5 13-2.6 1.2 1.2 1.8 2.8 1.7 4.6" stroke="#E8C5C4" stroke-width="4.5" stroke-linecap="round"/><path d="M29 17.5c4.8-4.8 10.3-4.2 13.1-1.4 2.9 2.9 2.2 8.2-2.6 13l-4.4 4.4c-4.8 4.8-10.1 5.5-13 2.6-1.2-1.2-1.8-2.8-1.7-4.6" stroke="#E8C5C4" stroke-width="4.5" stroke-linecap="round"/></svg></span>duo<em>.</em></a>
+        <div class="topbar-actions"><span class="mini-status">seu espaço</span><button class="avatar-button" type="button" aria-label="Abrir perfil de Maria">MA</button></div>
       </header>
-
       <main id="inicio">
-        <section class="hero-copy" aria-labelledby="titulo">
-          <p class="eyebrow">Um começo a dois</p>
-          <h1 id="titulo">Tudo fica melhor <span>em duo.</span></h1>
-          <p class="intro">
-            Um espaço para dividir ideias, planos e momentos — lado a lado, no seu ritmo.
-          </p>
-          <a class="cta" href="#sobre">Conheça a ideia <span aria-hidden="true">↗</span></a>
+        <section class="welcome-layout" aria-labelledby="welcome-title">
+          <div><p class="eyebrow">quarta-feira, 16 de dezembro</p><h1 id="welcome-title">Bom dia, <span>Maria.</span></h1><p class="welcome-copy">Que bom ter você aqui. Este é um cantinho para perceber como você está e manter a conexão viva, mesmo nos dias corridos.</p></div>
+          <aside class="profile-card" aria-label="Perfil de Maria"><div class="profile-caption"><div><p>seu perfil</p><strong>Maria, 28</strong></div><span class="profile-dot" aria-label="Perfil ativo">✦</span></div><div class="portrait" aria-hidden="true"><div class="hair"></div><div class="face"></div><div class="neck"></div><div class="body"></div><div class="eye left"></div><div class="eye"></div><div class="smile"></div><div class="earring"></div></div></aside>
         </section>
-
-        <div class="art" role="img" aria-label="Duas formas coloridas que se encontram">
-          <div class="art-label">
-            <strong>lado a lado</strong>
-            <span>duo — 01</span>
-          </div>
-        </div>
+        <div class="section-heading"><h2>Como você está hoje?</h2><p>leva só um instante</p></div>
+        <section class="content-grid" aria-label="Cuidados do dia">
+          <article class="soft-card mood-card"><p class="card-kicker">seu momento</p><h3>Escolha o que combina com você</h3><p class="prompt" id="mood-prompt">Não precisa explicar, só sentir.</p><div class="moods" role="group" aria-label="Selecionar humor"><button class="mood" type="button" data-mood="Leve" aria-label="Leve"><span class="mood-emoji">☀️</span><span class="mood-label">Leve</span></button><button class="mood" type="button" data-mood="Bem" aria-label="Bem"><span class="mood-emoji">🌿</span><span class="mood-label">Bem</span></button><button class="mood" type="button" data-mood="Sensível" aria-label="Sensível"><span class="mood-emoji">🌙</span><span class="mood-label">Sensível</span></button><button class="mood" type="button" data-mood="Cansada" aria-label="Cansada"><span class="mood-emoji">☁️</span><span class="mood-label">Cansada</span></button><button class="mood" type="button" data-mood="Intensa" aria-label="Intensa"><span class="mood-emoji">🔥</span><span class="mood-label">Intensa</span></button></div></article>
+          <article class="soft-card message-card"><p class="card-kicker">um gesto de carinho</p><h3>Deixe uma mensagem para ele</h3><p class="message-hint">Pode ser um pensamento, um convite ou só um “oi”.</p><form class="message-form" id="message-form"><label class="sr-only" for="message">Sua mensagem</label><textarea id="message" maxlength="240" placeholder="Escreva com calma..."></textarea><button class="send-button" type="submit" aria-label="Enviar mensagem">↗</button></form></article>
+          <article class="soft-card moment-card"><div><p>próximo momento</p><strong>Um café juntos?</strong><p style="margin-top:7px">Hoje, às 18:30</p></div><div class="moment-orbit" aria-hidden="true">☕</div></article>
+        </section>
       </main>
-
-      <section class="about" id="sobre" aria-label="Sobre o Duo">
-        <p>As melhores coisas não precisam ser complicadas. Só precisam ser compartilhadas.</p>
-      </section>
-
-      <footer>Um espaço chamado Duo.</footer>
+      <nav class="nav-dock" aria-label="Navegação principal"><button class="nav-item is-active" type="button" data-nav="Início"><span>⌂</span>Início</button><button class="nav-item" type="button" data-nav="Diário"><span>◌</span>Diário</button><button class="nav-item" type="button" data-nav="Conexão"><span>∞</span>Conexão</button><button class="nav-item" type="button" data-nav="Perfil"><span>○</span>Perfil</button></nav>
     </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      const toast = document.querySelector('#toast'); let toastTimer;
+      function showToast(message) { toast.textContent = message; toast.classList.add('is-visible'); window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2800); }
+      document.querySelectorAll('.mood').forEach((button) => { button.addEventListener('click', () => { document.querySelectorAll('.mood').forEach((item) => item.classList.remove('is-selected')); button.classList.add('is-selected'); document.querySelector('#mood-prompt').textContent = `${button.dataset.mood}, anotado com carinho.`; showToast(`Seu humor de hoje é ${button.dataset.mood.toLowerCase()}.`); }); });
+      document.querySelector('#message-form').addEventListener('submit', (event) => { event.preventDefault(); const field = document.querySelector('#message'); if (!field.value.trim()) { field.focus(); showToast('Escreva uma mensagem antes de enviar.'); return; } showToast('Mensagem guardada para o momento certo.'); field.value = ''; });
+      document.querySelectorAll('.nav-item').forEach((item) => { item.addEventListener('click', () => { document.querySelectorAll('.nav-item').forEach((nav) => nav.classList.remove('is-active')); item.classList.add('is-active'); if (item.dataset.nav !== 'Início') showToast(`${item.dataset.nav} estará disponível em breve.`); }); });
+      document.querySelector('.avatar-button').addEventListener('click', () => showToast('Perfil de Maria'));
+    </script>
   </body>
 </html>
